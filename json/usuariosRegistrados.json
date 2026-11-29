@@ -1,0 +1,184 @@
+{
+  "users": [
+    {
+      "id": "5acad0b5d58a31b80f7ed54d29005a69",
+      "username": "Nicolas",
+      "password": {
+        "algorithm": "scrypt",
+        "salt": "20de3b0bb66a5fb59e849129ed8e3caa",
+        "hash": "9343a154678f708adb30120ac66caebdf39b8f530b6d11f66595bd43f70062751556792c0902957c6e4efddad510b50c927b4fc2aaffa350bb75c213e25435dc"
+      },
+      "email": "asd@asd.com",
+      "phone": "123456789",
+      "address": "calle falsa 123",
+      "birthDate": "1987-09-01",
+      "orders": [
+        {
+          "number": 1,
+          "orderNumber": "#000001",
+          "createdAt": "2026-11-24T22:18:03.426Z",
+          "items": [
+            {
+              "id": 4,
+              "name": "Charmander",
+              "priceCents": 1200,
+              "quantity": 1,
+              "lineTotalCents": 1200
+            },
+            {
+              "id": 7,
+              "name": "Squirtle",
+              "priceCents": 1100,
+              "quantity": 1,
+              "lineTotalCents": 1100
+            },
+            {
+              "id": 11,
+              "name": "Metapod",
+              "priceCents": 700,
+              "quantity": 1,
+              "lineTotalCents": 700
+            },
+            {
+              "id": 24,
+              "name": "Arbok",
+              "priceCents": 1600,
+              "quantity": 1,
+              "lineTotalCents": 1600
+            },
+            {
+              "id": 30,
+              "name": "Nidorina",
+              "priceCents": 1500,
+              "quantity": 1,
+              "lineTotalCents": 1500
+            },
+            {
+              "id": 34,
+              "name": "Nidoking",
+              "priceCents": 2500,
+              "quantity": 1,
+              "lineTotalCents": 2500
+            },
+            {
+              "id": 10033,
+              "name": "Venusaur-mega",
+              "priceCents": 4500,
+              "quantity": 1,
+              "lineTotalCents": 4500
+            },
+            {
+              "id": 10034,
+              "name": "Charizard-mega-x",
+              "priceCents": 4500,
+              "quantity": 1,
+              "lineTotalCents": 4500
+            },
+            {
+              "id": 10035,
+              "name": "Charizard-mega-y",
+              "priceCents": 4500,
+              "quantity": 1,
+              "lineTotalCents": 4500
+            },
+            {
+              "id": 10036,
+              "name": "Blastoise-mega",
+              "priceCents": 4500,
+              "quantity": 1,
+              "lineTotalCents": 4500
+            }
+          ],
+          "subtotalCents": 26600,
+          "shippingCents": 0,
+          "totalCents": 26600
+        },
+        {
+          "number": 2,
+          "orderNumber": "#000002",
+          "createdAt": "2026-11-24T22:24:27.087Z",
+          "items": [
+            {
+              "id": 3,
+              "name": "Venusaur",
+              "priceCents": 2000,
+              "quantity": 5,
+              "lineTotalCents": 10000
+            }
+          ],
+          "subtotalCents": 10000,
+          "shippingCents": 1000,
+          "totalCents": 11000
+        },
+        {
+          "number": 3,
+          "orderNumber": "#000003",
+          "createdAt": "2026-11-24T22:41:44.300Z",
+          "customer": {
+            "username": "Nicolas",
+            "email": "asd@asd.com",
+            "phone": "123456789",
+            "address": "calle falsa 123"
+          },
+          "items": [
+            {
+              "id": 9,
+              "name": "Blastoise",
+              "priceCents": 2200,
+              "quantity": 5,
+              "lineTotalCents": 11000
+            }
+          ],
+          "subtotalCents": 11000,
+          "shippingCents": 0,
+          "totalCents": 11000
+        }
+      ]
+    },
+    {
+      "id": "3f82ebc173fa30733f0c4d8a0f2b2953",
+      "username": "gringud",
+      "password": {
+        "algorithm": "scrypt",
+        "salt": "153856ae6450de43d2a23cedde77a7f8",
+        "hash": "59ab4bf21d0ed00a5f72b58452ff4e379121e91ed0cb7e40d91bd0206698a5a7e1525afbe2042d0331a664543ab97d0c8d3aeb571048ed8846a68781be0141a7"
+      },
+      "email": "ngs@yo.com",
+      "phone": "123456",
+      "address": "calle falsa 123",
+      "birthDate": "1987-09-04",
+      "orders": [
+        {
+          "number": 4,
+          "orderNumber": "#000004",
+          "createdAt": "2026-11-28T19:58:40.294Z",
+          "customer": {
+            "username": "gringud",
+            "email": "ngs@yo.com",
+            "phone": "123456",
+            "address": "calle falsa 123"
+          },
+          "items": [
+            {
+              "id": 10034,
+              "name": "Charizard-mega-x",
+              "priceCents": 4500,
+              "quantity": 1,
+              "lineTotalCents": 4500
+            },
+            {
+              "id": 10040,
+              "name": "Pinsir-mega",
+              "priceCents": 4000,
+              "quantity": 1,
+              "lineTotalCents": 4000
+            }
+          ],
+          "subtotalCents": 8500,
+          "shippingCents": 850,
+          "totalCents": 9350
+        }
+      ]
+    }
+  ]
+}

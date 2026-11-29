@@ -1,0 +1,284 @@
+ :root {
+    --color-fire: #ff7402;
+    --color-grass: #9bcc50;
+    --color-steel: #9eb7b8;
+    --color-water: #4592c4;
+    --color-psychic: #f366b9;
+    --color-ground: #ab9842;
+    --color-ice: #51c4e7;
+    --color-flying: #3dc7ef;
+    --color-ghost: #4d5b64;
+    --color-normal: #a4acaf;
+    --color-poison: #7e0058;
+    --color-rock: #a38c21;
+    --color-fighting: #d56723;
+    --color-dark: #707070;
+    --color-bug: #729f3f;
+    --color-dragon: linear-gradient(180deg, #53a4cf 50%, #f16e57 50%);
+    --color-electric: #bba909;
+    --color-fairy: #fdb9e9;
+    --color-shadow: #7b62a3;
+    --color-unknow: #757575;
+}
+
+.fugure-img {
+    width: 200px;
+    z-index: 999;
+}
+
+.grid-fluid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 20px 18px;
+    width: min(1240px, calc(100% - 36px));
+    margin: 12px auto;
+    text-align: center;
+
+    &.is-loading {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 60vh;
+        place-items: center;
+
+        .loader {
+            width: 76px;
+            height: 76px;
+            justify-self: center;
+            margin: auto;
+        }
+    }
+
+    .card {
+        flex: 0 0 185px;
+        width: 185px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 318px;
+        padding: 12px 12px 16px;
+        border: 1px solid #e8ebf2;
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 7px 20px rgba(31, 43, 68, 0.07);
+        transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+
+        &:hover {
+            border-color: #f0c5c9;
+            box-shadow: 0 13px 28px rgba(31, 43, 68, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .pokemon-number {
+            align-self: flex-end;
+            color: #8c94a5;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        img {
+            width: 132px;
+            height: 132px;
+            object-fit: contain;
+            margin: 3px 0 7px;
+        }
+
+        .pokemon-types {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 8px;
+        }
+
+        .type-badge {
+            padding: 2px 8px;
+            color: #fff;
+            font-size: 12px;
+            font-style: italic;
+            font-weight: 700;
+            line-height: 1.2;
+            text-transform: capitalize;
+            background: var(--type-color, #777);
+            border: 1px solid #000;
+            transform: skewX(-16deg);
+
+            span {
+                display: block;
+                transform: skewX(16deg);
+            }
+        }
+
+        h2 {
+            text-transform: capitalize;
+            font-size: 15px;
+            font-weight: 750;
+            letter-spacing: -0.02em;
+            margin: 0 0 5px;
+        }
+
+        .pokemon-price {
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: #bd2735;
+            font-size: 14px;
+        }
+
+        .add-to-cart {
+            padding: 7px 14px;
+            color: #fff;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background: #c92335;
+            border: 1px solid #c92335;
+            border-radius: 999px;
+            box-shadow: 0 4px 10px rgba(201, 35, 53, 0.2);
+            cursor: pointer;
+            transition: transform 150ms ease, background 150ms ease, box-shadow 150ms ease;
+
+            &:hover {
+                background: #a91e2c;
+                box-shadow: 0 6px 14px rgba(201, 35, 53, 0.28);
+                transform: translateY(-1px);
+            }
+
+            &:focus-visible {
+                outline: 2px solid #c92335;
+                outline-offset: 3px;
+            }
+        }
+    }
+}
+
+.links {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 28px auto 36px;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-width: 148px;
+        min-height: 46px;
+        padding: 10px 18px;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        background: linear-gradient(135deg, #ed4856, #c92335);
+        border: 1px solid #c92335;
+        border-radius: 999px;
+        box-shadow: 0 5px 14px rgba(201, 35, 53, 0.22);
+        transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+
+        &:hover {
+            background: linear-gradient(135deg, #da3444, #ad1d2c);
+            box-shadow: 0 7px 18px rgba(201, 35, 53, 0.3);
+            transform: translateY(-2px);
+        }
+
+        &:active {
+            box-shadow: 0 2px 7px rgba(201, 35, 53, 0.2);
+            transform: translateY(0);
+        }
+
+        &:focus-visible {
+            outline: 3px solid #f2a4aa;
+            outline-offset: 3px;
+        }
+
+        span {
+            font-size: 20px;
+            line-height: 1;
+        }
+    }
+}
+
+.type-normal { --type-color: var(--color-normal); }
+.type-fire { --type-color: var(--color-fire); }
+.type-water { --type-color: var(--color-water); }
+.type-electric { --type-color: var(--color-electric); }
+.type-grass { --type-color: var(--color-grass); }
+.type-ice { --type-color: var(--color-ice); }
+.type-fighting { --type-color: var(--color-fighting); }
+.type-poison { --type-color: var(--color-poison); }
+.type-ground { --type-color: var(--color-ground); }
+.type-flying { --type-color: var(--color-flying); }
+.type-psychic { --type-color: var(--color-psychic); }
+.type-bug { --type-color: var(--color-bug); }
+.type-rock { --type-color: var(--color-rock); }
+.type-ghost { --type-color: var(--color-ghost); }
+.type-dragon { --type-color: var(--color-dragon); }
+.type-dark { --type-color: var(--color-dark); }
+.type-steel { --type-color: var(--color-steel); }
+.type-fairy { --type-color: var(--color-fairy); }
+.type-shadow { --type-color: var(--color-shadow); }
+.type-unknow { --type-color: var(--color-unknow); }
+
+@media (max-width: 552px) {
+    .grid-fluid {
+        justify-content: center;
+        width: min(480px, calc(100% - 28px));
+
+        .card {
+            flex: 0 1 100%;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            grid-template-areas:
+                "image number"
+                "image types"
+                "image name"
+                "image price"
+                "image action";
+            align-items: center;
+            justify-items: center;
+            column-gap: 12px;
+            min-height: 0;
+            width: 100%;
+            padding: 12px;
+            text-align: center;
+
+            .pokemon-number {
+                grid-area: number;
+                justify-self: center;
+                align-self: start;
+            }
+
+            img {
+                grid-area: image;
+                justify-self: center;
+                width: min(100%, 112px);
+                height: 112px;
+                margin: 0;
+            }
+
+            .pokemon-types {
+                grid-area: types;
+                justify-content: center;
+                margin: 0;
+            }
+
+            h2 {
+                grid-area: name;
+                overflow-wrap: anywhere;
+                justify-self: center;
+            }
+
+            .pokemon-price {
+                grid-area: price;
+                margin: 0;
+            }
+
+            .add-to-cart {
+                grid-area: action;
+                justify-self: center;
+                padding: 6px 12px;
+            }
+        }
+    }
+}

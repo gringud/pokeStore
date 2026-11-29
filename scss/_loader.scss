@@ -1,0 +1,27 @@
+.loader {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    margin: auto;
+    border-radius: 50%;
+    background: conic-gradient(#8a2be2 var(--progress, 0%), #e9e3f2 0);
+    position: relative;
+
+    &::before {
+        position: absolute;
+        width: 62px;
+        height: 62px;
+        content: "";
+        background: #fff;
+        border-radius: 50%;
+    }
+
+    .loader-progress {
+        position: relative;
+        z-index: 1;
+        color: #5b159c;
+        font-size: 16px;
+        font-weight: 700;
+    }
+}
