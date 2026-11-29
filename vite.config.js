@@ -20,6 +20,7 @@ function accountApiPlugin() {
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/pokeStore/',
   plugins: [vue(), accountApiPlugin()],
   server: {
     fs: {
