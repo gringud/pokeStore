@@ -15,7 +15,6 @@ import {
     getFirestore,
     orderBy,
     query,
-    runTransaction,
     serverTimestamp,
     setDoc,
 } from "firebase/firestore";
@@ -229,30 +228,21 @@ export async function createOrder(cartItems) {
             phone: profile.phone,
             address: profile.address,
         };
-        const counterReference = doc(database, "counters", "orderSequence");
         const orderReference = doc(collection(database, "users", firebaseUser.uid, "orders"));
         const createdAt = new Date().toISOString();
-        let number;
-
-        await runTransaction(database, async (transaction) => {
-            const counterSnapshot = await transaction.get(counterReference);
-            number = (counterSnapshot.exists() ? Number(counterSnapshot.data().value) : 0) + 1;
-            transaction.set(counterReference, { value: number });
-            transaction.set(orderReference, {
-                number,
-                orderNumber: `#${String(number).padStart(6, "0")}`,
-                createdAt: serverTimestamp(),
-                customer,
-                items,
-                subtotalCents,
-                shippingCents,
-                totalCents: subtotalCents + shippingCents,
-            });
+        const orderNumber = `#${orderReference.id.toUpperCase()}`;
+        await setDoc(orderReference, {
+            orderNumber,
+            createdAt: serverTimestamp(),
+            customer,
+            items,
+            subtotalCents,
+            shippingCents,
+            totalCents: subtotalCents + shippingCents,
         });
 
         return {
-            number,
-            orderNumber: `#${String(number).padStart(6, "0")}`,
+            orderNumber,
             createdAt,
             customer,
             items,

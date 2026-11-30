@@ -33,4 +33,4 @@ Los usuarios y compras que existían en el JSON local no se importan automática
 
 ## Alcance de la demo
 
-Los perfiles y las compras se guardan en Firestore. Las reglas permiten que cada usuario lea sus propios datos y compras. El cliente calcula el precio usando `json/valores_pokemon.json`; para una tienda real, la validación del precio y el registro de órdenes deben realizarse en un backend de confianza.
+Los perfiles y las compras se guardan en Firestore. Cada orden usa un identificador único generado por Firestore y el historial se ordena por fecha, sin depender de un contador global. Las reglas permiten que cada usuario lea sus propios datos y compras. El cliente calcula el precio usando `json/valores_pokemon.json`; para una tienda real, la validación del precio y el registro de órdenes deben realizarse en un backend de confianza.

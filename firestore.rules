@@ -41,9 +41,7 @@ service cloud.firestore {
       match /orders/{orderId} {
         function validOrder() {
           let profile = get(/databases/$(database)/documents/users/$(userId)).data;
-          let sequence = getAfter(/databases/$(database)/documents/counters/orderSequence).data.value;
           return request.resource.data.keys().hasAll([
-              'number',
               'orderNumber',
               'createdAt',
               'customer',
@@ -53,7 +51,6 @@ service cloud.firestore {
               'totalCents'
             ])
             && request.resource.data.keys().hasOnly([
-              'number',
               'orderNumber',
               'createdAt',
               'customer',
@@ -62,9 +59,8 @@ service cloud.firestore {
               'shippingCents',
               'totalCents'
             ])
-            && request.resource.data.number is int
-            && request.resource.data.number == sequence
             && request.resource.data.orderNumber is string
+            && request.resource.data.orderNumber.matches('^#[A-Z0-9]{20}$')
             && request.resource.data.createdAt == request.time
             && request.resource.data.customer is map
             && request.resource.data.customer.keys().hasAll([
@@ -99,17 +95,6 @@ service cloud.firestore {
         allow create: if isOwner(userId) && validOrder();
         allow update, delete: if false;
       }
-    }
-
-    match /counters/orderSequence {
-      allow read: if signedIn();
-      allow create: if signedIn()
-        && request.resource.data.keys().hasOnly(['value'])
-        && request.resource.data.value == 1;
-      allow update: if signedIn()
-        && request.resource.data.keys().hasOnly(['value'])
-        && request.resource.data.value == resource.data.value + 1;
-      allow delete: if false;
     }
   }
 }
