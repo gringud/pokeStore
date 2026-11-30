@@ -10,7 +10,8 @@ export default function altaUsuario() {
                     <small>Usá de 3 a 30 letras, números, puntos, guiones o guiones bajos.</small>
                 </label>
                 <label>Contraseña
-                    <input name="password" type="password" maxlength="128" autocomplete="new-password" required>
+                    <input name="password" type="password" minlength="6" maxlength="128" autocomplete="new-password" required>
+                    <small>Usá al menos 6 caracteres.</small>
                 </label>
                 <label>Confirmar contraseña
                     <input name="confirmPassword" type="password" maxlength="128" autocomplete="new-password" required>

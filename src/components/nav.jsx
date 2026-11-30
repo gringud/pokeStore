@@ -1,3 +1,5 @@
+import { signOutUser } from "../firebase";
+
 const d = document;
 const typeAPI = "https://pokeapi.co/api/v2/type/";
 export const CART_STORAGE_KEY = "pokemon-cart";
@@ -223,9 +225,7 @@ export default function nav(containerSelector = "#nav-root") {
     //evento para cerrar la sesión del usuario y actualizar el nav en consecuencia sin recargar la pagina
     logoutButton.addEventListener("click", async () => {
         try {
-            const response = await fetch("/api/logout", { method: "POST" });
-            const result = await response.json();
-            if (!response.ok) throw new Error(result.error || "No se pudo cerrar la sesión.");
+            await signOutUser();
             window.sessionStorage.removeItem("pokemon-checkout-pending");
             window.dispatchEvent(new CustomEvent("pokemon-session-changed", { detail: { user: null } }));
             window.location.hash = "inicio";

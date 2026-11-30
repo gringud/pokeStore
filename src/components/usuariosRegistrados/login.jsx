@@ -1,5 +1,6 @@
 import altaUsuario from "./altaUsuario";
 import misCompras from "./misCompras";
+import { registerUser, signInUser, subscribeToSession } from "../../firebase";
 
 function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, (character) => ({
@@ -131,16 +132,12 @@ export default function usuariosRegistrados(containerSelector = "#account-root")
         submitButton.disabled = true;
 
         try {
-            const formData = new FormData(form);
-            const response = await fetch(isRegistration ? "/api/register" : "/api/login", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(Object.fromEntries(formData)),
-            });
-            const result = await response.json();
-            if (!response.ok) throw new Error(result.error || "No se pudo completar el acceso.");
+            const formData = Object.fromEntries(new FormData(form));
+            const user = isRegistration
+                ? await registerUser(formData)
+                : await signInUser(formData.username, formData.password);
 
-            setCurrentUser(result.user);
+            setCurrentUser(user);
             const checkoutPending = window.sessionStorage.getItem("pokemon-checkout-pending") === "true";
             const returnRoute = window.sessionStorage.getItem("pokemon-account-return");
             window.sessionStorage.removeItem("pokemon-account-return");
@@ -181,19 +178,18 @@ export default function usuariosRegistrados(containerSelector = "#account-root")
         }
     });
 
-    fetch("/api/session")
-        .then(async (response) => {
-            const result = await response.json();
-            if (!response.ok) throw new Error(result.error || "No se pudo consultar la sesión.");
-            setCurrentUser(result.user);
-        })
-        .catch((error) => {
+    subscribeToSession(
+        (user) => {
+            setCurrentUser(user);
+            render();
+        },
+        (error) => {
             console.error(error);
             window.dispatchEvent(new CustomEvent("pokemon-account-error", {
-                detail: { message: "No se pudo conectar con el servicio de cuentas." },
+                detail: { message: error.message || "No se pudo conectar con Firebase." },
             }));
-        })
-        .finally(render);
+        },
+    );
 
     render();
 }

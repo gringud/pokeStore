@@ -1,5 +1,6 @@
 import pokemonPrices from "../../json/valores_pokemon.json";
 import { CART_STORAGE_KEY, getCartItems, saveCartItems } from "./nav";
+import { createOrder } from "../firebase";
 
 const d = document;
 // Umbral de envío gratis en centavos (US$ 100.00)
@@ -352,19 +353,13 @@ export default function carritoCompras(containerSelector = "#cart-root") {
             // Función asíncrona para manejar la confirmación de la compra, enviando los datos al servidor y mostrando un mensaje de éxito o error
             onConfirm: async () => {
                 try {
-                    const response = await fetch("/api/checkout", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({
-                            items: products.map(({ id, quantity }) => ({ id, quantity })),
-                        }),
-                    });
-                    const result = await response.json();
-                    if (!response.ok) throw new Error(result.error || "No se pudo registrar la compra.");
+                    const order = await createOrder(
+                        products.map(({ id, quantity }) => ({ id, quantity })),
+                    );
                     saveCartItems([]);
                     showDialog({
                         title: "Compra registrada",
-                        message: `Tu orden ${result.order.orderNumber} quedó guardada en Mis compras.`,
+                        message: `Tu orden ${order.orderNumber} quedó guardada en Mis compras.`,
                         confirmLabel: "Entendido",
                     });
                 } catch (error) {

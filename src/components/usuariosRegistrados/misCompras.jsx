@@ -1,3 +1,5 @@
+import { getOrders } from "../../firebase";
+
 function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, (character) => ({
         "&": "&amp;",
@@ -16,17 +18,15 @@ function formatDollars(cents) {
 }
 
 export default async function misCompras() {
-    const response = await fetch("/api/orders");
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "No se pudieron cargar tus compras.");
+    const orders = await getOrders();
 
     return `
         <section class="account-card account-orders" aria-labelledby="orders-title">
             <p class="account-eyebrow">POKESTORE</p>
             <h1 id="orders-title">Mis compras</h1>
             <p class="account-intro">Consultá el detalle de tus órdenes anteriores.</p>
-            ${result.orders.length
-                ? `<div class="order-list">${result.orders.map((order) => `
+            ${orders.length
+                ? `<div class="order-list">${orders.map((order) => `
                     <details class="order-entry">
                         <summary>
                             <span><strong>${escapeHtml(order.orderNumber)}</strong><small>${new Date(order.createdAt).toLocaleDateString("es-AR")}</small></span>

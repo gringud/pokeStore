@@ -1,0 +1,115 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && request.resource.data.keys().hasAll([
+          'username',
+          'email',
+          'phone',
+          'address',
+          'birthDate',
+          'createdAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'username',
+          'email',
+          'phone',
+          'address',
+          'birthDate',
+          'createdAt'
+        ])
+        && request.resource.data.username is string
+        && request.resource.data.username.matches('^[a-zA-Z0-9._-]{3,30}$')
+        && request.resource.data.email is string
+        && request.resource.data.phone is string
+        && request.resource.data.address is string
+        && request.resource.data.birthDate is string
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+
+      match /orders/{orderId} {
+        function validOrder() {
+          let profile = get(/databases/$(database)/documents/users/$(userId)).data;
+          let sequence = getAfter(/databases/$(database)/documents/counters/orderSequence).data.value;
+          return request.resource.data.keys().hasAll([
+              'number',
+              'orderNumber',
+              'createdAt',
+              'customer',
+              'items',
+              'subtotalCents',
+              'shippingCents',
+              'totalCents'
+            ])
+            && request.resource.data.keys().hasOnly([
+              'number',
+              'orderNumber',
+              'createdAt',
+              'customer',
+              'items',
+              'subtotalCents',
+              'shippingCents',
+              'totalCents'
+            ])
+            && request.resource.data.number is int
+            && request.resource.data.number == sequence
+            && request.resource.data.orderNumber is string
+            && request.resource.data.createdAt == request.time
+            && request.resource.data.customer is map
+            && request.resource.data.customer.keys().hasAll([
+              'username',
+              'email',
+              'phone',
+              'address'
+            ])
+            && request.resource.data.customer.keys().hasOnly([
+              'username',
+              'email',
+              'phone',
+              'address'
+            ])
+            && request.resource.data.customer.username == profile.username
+            && request.resource.data.customer.email == profile.email
+            && request.resource.data.customer.phone == profile.phone
+            && request.resource.data.customer.address == profile.address
+            && request.resource.data.items is list
+            && request.resource.data.items.size() > 0
+            && request.resource.data.items.size() <= 50
+            && request.resource.data.subtotalCents is int
+            && request.resource.data.subtotalCents >= 0
+            && request.resource.data.shippingCents is int
+            && request.resource.data.shippingCents >= 0
+            && request.resource.data.shippingCents <= request.resource.data.subtotalCents
+            && request.resource.data.totalCents
+              == request.resource.data.subtotalCents + request.resource.data.shippingCents;
+        }
+
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && validOrder();
+        allow update, delete: if false;
+      }
+    }
+
+    match /counters/orderSequence {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['value'])
+        && request.resource.data.value == 1;
+      allow update: if signedIn()
+        && request.resource.data.keys().hasOnly(['value'])
+        && request.resource.data.value == resource.data.value + 1;
+      allow delete: if false;
+    }
+  }
+}

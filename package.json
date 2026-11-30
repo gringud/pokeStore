@@ -10,10 +10,14 @@
     "start": "node server/index.js"
   },
   "dependencies": {
+    "firebase": "^11.10.0",
     "vue": "^3.5.44"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.10",
     "vite": "^8.3.6"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "1.14.7"
   }
 }
